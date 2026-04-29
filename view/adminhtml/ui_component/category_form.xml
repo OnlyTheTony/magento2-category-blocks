@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+
+    <!-- 2 Column Content Block -->
+    <fieldset name="additional_content">
+        <settings>
+            <collapsible>true</collapsible>
+            <label translate="true">Additional SEO Content</label>
+        </settings>
+        <field name="ac_title">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="sortOrder" xsi:type="number">10</item>
+                    <item name="dataType" xsi:type="string">varchar</item>
+                    <item name="formElement" xsi:type="string">input</item>
+                    <item name="label" xsi:type="string" translate="true">Block Title</item>
+                    <item name="notice" xsi:type="string" translate="true">If left blank then this
+                        block won't be displayed on the category page.</item>
+                </item>
+            </argument>
+        </field>
+        <field name="ac_content">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="class" xsi:type="string">
+                        Magento\Catalog\Ui\Component\Category\Form\Element\Wysiwyg</item>
+                    <item name="formElement" xsi:type="string">wysiwyg</item>
+                    <item name="label" xsi:type="string" translate="true">Block Content</item>
+                    <item name="template" xsi:type="string">ui/form/field</item>
+                    <item name="sortOrder" xsi:type="number">20</item>
+                    <item name="rows" xsi:type="number">10</item>
+                    <item name="wysiwygConfigData" xsi:type="array">
+                        <item name="is_pagebuilder_enabled" xsi:type="boolean">false</item>
+                    </item>
+                    <item name="notice" xsi:type="string" translate="true">The text content for the
+                        block. Wrap text in &lt;p&gt; tags.</item>
+                </item>
+            </argument>
+        </field>
+        <field name="ac_image">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="required" xsi:type="boolean">false</item>
+                    <item name="validation" xsi:type="array">
+                        <item name="required-entry" xsi:type="boolean">false</item>
+                    </item>
+                    <item name="sortOrder" xsi:type="number">40</item>
+                    <item name="dataType" xsi:type="string">string</item>
+                    <item name="formElement" xsi:type="string">imageUploader</item>
+                    <item name="label" translate="true" xsi:type="string">Block Image</item>
+                    <item name="uploaderConfig" xsi:type="array">
+                        <item name="url" path="catalog/category_image/upload" xsi:type="url" />
+                    </item>
+                    <item name="elementTmpl" xsi:type="string">ui/form/element/uploader/uploader</item>
+                    <item name="previewTmpl" xsi:type="string">Magento_Catalog/image-preview</item>
+                    <item name="notice" xsi:type="string" translate="true">Optimum Size: 650px x
+                        465px. (.webp image recommended)</item>
+                </item>
+            </argument>
+        </field>
+
+
+    </fieldset>
+
+    <!-- FAQS -->
+
+    <fieldset name="category_faqs">
+        <settings>
+            <collapsible>true</collapsible>
+            <label translate="true">Frequently Asked Questions</label>
+        </settings>
+
+        <container name="category_faqs">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="component" xsi:type="string">Magento_Ui/js/dynamic-rows/dynamic-rows</item>
+                    <item name="template" xsi:type="string">ui/dynamic-rows/templates/default</item>
+                    <item name="componentType" xsi:type="string">dynamicRows</item>
+                    <item name="recordTemplate" xsi:type="string">record</item>
+                    <item name="addButtonLabel" xsi:type="string">Add New FAQ</item>
+                    <item name="deleteProperty" xsi:type="boolean">false</item>
+                    <item name="additionalClasses" xsi:type="string">admin__field-wide</item>
+                 </item>
+            </argument>
+            <container name="record">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="label" xsi:type="string" translate="true">Dynamic Rows</item>
+                        <item name="component" xsi:type="string" translate="true">
+                            Magento_Ui/js/dynamic-rows/record
+                    </item>
+                        <item name="componentType" xsi:type="string">container</item>
+                        <item name="isTemplate" xsi:type="boolean">true</item>
+                        <item name="is_collection" xsi:type="boolean">true</item>
+                        <item name="showFallbackReset" xsi:type="boolean">false</item>
+                    </item>
+                </argument>
+                <field name="faq_question">
+                    <argument name="data" xsi:type="array">
+                        <item name="config" xsi:type="array">
+                            <item name="sortOrder" xsi:type="number">10</item>
+                            <item name="dataType" xsi:type="string">varchar</item>
+                            <item name="formElement" xsi:type="string">input</item>
+                            <item name="label" xsi:type="string" translate="true">Question</item>
+                        </item>
+                    </argument>
+                </field>
+                <field name="faq_answer">
+                    <argument name="data" xsi:type="array">
+                        <item name="config" xsi:type="array">
+                            <item name="formElement" xsi:type="string">wysiwyg</item>
+                            <item name="label" xsi:type="string" translate="true">Answer</item>
+                            <item name="template" xsi:type="string">ui/form/field</item>
+                            <item name="sortOrder" xsi:type="number">20</item>
+                            <item name="rows" xsi:type="number">10</item>
+                            <item name="wysiwygConfigData" xsi:type="array">
+                                <item name="is_pagebuilder_enabled" xsi:type="boolean">false</item>
+                            </item>
+                           
+                        </item>
+                    </argument>
+                </field>
+                <actionDelete>
+                    <argument name="data" xsi:type="array">
+                        <item name="config" xsi:type="array">
+                            <item name="componentType" xsi:type="string">actionDelete</item>
+                            <item name="dataType" xsi:type="string">text</item>
+                            <item name="fit" xsi:type="boolean">false</item>
+                            <item name="label" xsi:type="string">Actions</item>
+                            <item name="sortOrder" xsi:type="string">100</item>
+                            <item name="additionalClasses" xsi:type="string">data-grid-actions-cell</item>
+                            <item name="template" xsi:type="string">Magento_Backend/dynamic-rows/cells/action-delete</item>
+                        </item>
+                    </argument>
+                </actionDelete>
+
+               </container>
+            </container>
+
+
+    </fieldset>
+
+
+</form>

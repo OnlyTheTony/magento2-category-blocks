@@ -1,0 +1,227 @@
+:root {
+
+    --bgGrey       : #eee;
+    --dark         : black;
+    --fontSize     : 20px;
+    --minClamp     : 320px;
+    --ceGridAreas  : "image copy";
+    --ceGridColumns: repeat(2, 1fr);
+    --yellow: #fedd00;
+  
+
+    @media (max-width:992px) {
+
+        --ceGridAreas  : "image""copy";
+        --ceGridColumns: 100%;
+
+
+    }
+
+
+}
+
+section {
+
+    &.category-faq {
+
+        width     : 100%;
+        padding:50px 0;
+
+
+
+        header,
+        main {
+            width : ~'clamp(var(--minClamp), 90%, 1280px)';
+            margin: auto;
+
+        }
+
+        header {
+
+            h3 {
+                color     : var(--borderBlue);
+                text-align: center;
+                font-family:"UbuntuRegular";
+                font-size:24px;
+                line-height:32px;
+
+            }
+
+            margin-bottom:30px;
+        }
+
+        main {
+
+              --blue:#086fb6;
+            --lightBlue: #e5f3f6;
+
+            h6 {
+
+                border         : none;
+                font-size      : var(--fontSize);
+                font-weight    : normal;
+                display        : flex;
+                padding        : 20px 12px;
+                transition     : all 0.3s;
+                cursor         : pointer;
+                align-items    : center;
+                justify-content: space-between;
+                margin         : 0;
+                color          : var(--blue);
+                background-color: var(--lightBlue);
+                font-family:"UbuntuRegular";
+
+                &:not(:first-of-type) {
+                    margin-top:20px;
+                }
+
+                img {
+                    display:none;
+                    
+                }
+
+            
+
+                &.active {
+               
+                    & + article {
+                        display:block;
+                        height:0;
+
+                    }
+                
+                    img {
+                        filter:invert(0);
+
+                        &.closedimage {display:none}
+                        &.openimage {display:block;}                    
+                    }
+                
+                }
+
+
+                img {
+                    width:15px;
+                    height:15px;
+                }
+
+
+
+
+            }
+
+
+            article {
+
+               
+                display:block;
+                transition:all 0.3s ease-in-out;
+                overflow:hidden;
+                height:0px;
+                padding:0;
+                border:none !important;
+                & p {
+                    padding: 10px 20px;
+
+                }
+
+            
+            
+            }
+
+
+        }
+
+
+
+
+    }
+
+    &.category-extra {
+
+        width                : ~'clamp(var(--minClamp), 90%, 1300px)';
+        margin               : 50px auto;
+        display              : grid;
+        grid-template-areas  : var(--ceGridAreas);
+        grid-template-columns: var(--ceGridColumns);
+        padding-top:30px;
+
+        img {
+            grid-area   : image;
+            background  : var(--bgGrey);
+            width       : 100%;
+            height      : auto;
+            object-fit  : cover;
+            aspect-ratio: 1.4/1;
+
+        }
+
+        main {
+            grid-area: copy;
+            padding  : 20px 30px;
+            color:black;
+
+           h3 {
+                font-size: 26px;
+                color    : black !important;
+            }
+
+        }
+
+
+    }
+
+    &.category-extra,
+    &.category-faq {
+
+        
+
+        & ~ .page-bottom {
+            .bottom-key--messages {
+
+                border:none;
+            }
+        }
+
+
+        &.twentyoneblock {
+
+            margin-bottom:50px;
+            margin-top:50px;
+            padding-top:0;
+            
+       
+        
+            position:relative;
+           
+            &:before {
+                    height:1px;
+                    content:"";
+                    width:100vw;
+                    background:var(--borderBlue);
+                    display:block;
+                    margin:auto;
+                    top:-50px;
+                    position:absolute;
+                    left:50%;
+                    transform:translateX(-50%);
+        
+                }
+        
+         & + .twentyoneblock {
+            &:before {
+                content:none;
+            }
+        
+        }
+    
+        }
+    
+    
+    }
+
+
+   
+
+
+}

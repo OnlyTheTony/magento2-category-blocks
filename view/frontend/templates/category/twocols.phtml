@@ -1,0 +1,16 @@
+<?php
+$title = $block->getCurrentCategory()->getAcTitle();
+
+if ($title):
+$content = $block->getCurrentCategory()->getAcContent();
+$image = $block->getCurrentCategory()->getAcImage();
+?>
+<section class="category-extra twentyoneblock">
+ <img src="<?= $image ?>" alt="<?= $title ?>" loading="lazy" decoding="async" />
+    <main>
+        <h3><?= $title ?></h3>
+        <?= $content ?>
+    </main>
+</section>
+<?php
+endif;

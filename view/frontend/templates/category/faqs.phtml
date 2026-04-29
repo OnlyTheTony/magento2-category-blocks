@@ -1,0 +1,54 @@
+<?php
+$questions = $block->getCurrentCategory()->getCategoryFaqs();
+if (is_countable($questions) && count($questions) > 0):
+$category_singular = $block->getCurrentCategory()->getName();
+?>
+<section class="category-faq twentyoneblock">
+    <header>
+        <h3><?= $category_singular ?> FAQS</h3>
+    </header>
+    <main>
+<?php
+foreach ($questions as $q):
+?>
+    <h6><span><?= $q['faq_question'] ?></span>
+    <img class="openimage" src="<?= $this->getViewFileUrl("TwentyOneDigital_CategoryBlocks/images/minus.webp") ?>">
+    <img class="closedimage" src="<?= $this->getViewFileUrl("TwentyOneDigital_CategoryBlocks/images/plus.webp") ?>">
+</h6>
+    <article>
+       <?= $q['faq_answer'] ?>
+    </article>
+<?php 
+endforeach;
+?>
+    </main>
+</section>
+
+<script>
+    class FAQS {
+        constructor() {
+            this.headers = document.querySelectorAll('.category-faq h6');
+            this.go();
+        }
+        go() {
+            this.headers.forEach(h=> {
+                h.addEventListener('click',(e)=> {
+                    e.target.classList.toggle('active');
+                    const _n = e.target.nextElementSibling;
+                    if (e.target.classList.contains('active')) {
+                    _n.style.height = `${_n.scrollHeight}px`;
+                    } else {
+                        _n.style.height = "0px";
+                    }
+                });
+            });
+        }
+    }
+
+    window.addEventListener('DOMContentLoaded',()=> {
+        new FAQS();
+    });
+</script>
+<?php
+
+endif;

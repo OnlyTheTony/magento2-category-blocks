@@ -1,0 +1,16 @@
+<!--
+/**
+ * Copyright © 2016 SW-THEMES. All rights reserved.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="2columns-left" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+
+     <referenceContainer name="page.wrapper">
+        <block class="Magento\Catalog\Block\Category\View" name="category.twocol.block" 
+        template="TwentyOneDigital_CategoryBlocks::category/twocols.phtml" after="main.content" />
+        <block class="Magento\Catalog\Block\Category\View" name="category.faq.block"
+        template="TwentyOneDigital_CategoryBlocks::category/faqs.phtml" after="main.content" />
+     </referenceContainer>
+    </body>
+</page>
